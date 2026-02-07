@@ -1,0 +1,31 @@
+add_group.php: 
+
+require_once('includes/load.php');
+
+$query  = "INSERT INTO user_groups (";
+        $query .="group_name,group_level,group_status";
+        $query .=") VALUES (";
+        $query .=" '{$name}', '{$level}','{$status}'";
+        $query .=")";
+
+add_request.php:
+
+require_once('includes/load.php');
+
+ $sql  = "INSERT INTO request (";
+          $sql .= " supply_id,qty,type,date";
+          $sql .= ") VALUES (";
+          $sql .= "'{$s_id}','{$s_qty}','{$s_type}','{$s_date}'";
+          $sql .= ")";
+
+add_supply.php:
+
+require_once('includes/load.php');
+
+$query  = "INSERT INTO supply (";
+     $query .=" name,quantity,types,expiry_date,categorie_id,media_id,date";
+     $query .=") VALUES (";
+     $query .=" '{$s_name}', '{$s_qty}', '{$s_types}', '{$s_expiry}', '{$s_cat}', '{$media_id}', '{$date}'";
+     $query .=")";
+     $query .=" ON DUPLICATE KEY UPDATE name='{$s_name}'";
+
